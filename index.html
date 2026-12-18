@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Page</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172033;
+      transition: background 0.25s, color 0.25s;
+    }
+    .card {
+      width: min(100%, 560px);
+      padding: 32px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+      text-align: center;
+    }
+    h1 { margin-top: 0; color: #2563eb; }
+    p { line-height: 1.6; }
+    .count { font-size: 3rem; font-weight: 700; margin: 18px 0; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    button {
+      border: 0; border-radius: 10px; padding: 12px 17px;
+      background: #2563eb; color: white; font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    #message { min-height: 28px; font-weight: 600; }
+    body.dark { background: #0f172a; color: #e2e8f0; }
+    body.dark .card { background: #1e293b; }
+    body.dark h1 { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>My Interactive Page</h1>
+    <p>Click the buttons below to see JavaScript update the page.</p>
+
+    <h2>Click Counter</h2>
+    <div class="count" id="count">0</div>
+
+    <p id="message" aria-live="polite">Welcome! Your message will appear here.</p>
+
+    <div class="buttons">
+      <button id="increaseBtn" type="button">Increase Counter</button>
+      <button id="messageBtn" type="button">Change Message</button>
+      <button id="themeBtn" type="button">Toggle Dark Mode</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
